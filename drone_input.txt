@@ -1,0 +1,13 @@
+dt=0.005
+totalTime=100.0
+numberOfDrones=5
+envWidth=50.0
+envHeight=50.0
+envDepth=50.0
+commRange=5.0
+packetLoss=0.05
+mass=1.5
+kpPos=2.5
+kdPos=1.2
+kpOrient=4.5
+kdOrient=1.8
