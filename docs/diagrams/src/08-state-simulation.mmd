@@ -1,0 +1,16 @@
+stateDiagram-v2
+  direction LR
+  [*] --> Configured : new Simulator(configFile) [inputs valid]
+  [*] --> Rejected : new Simulator(configFile) [inputs invalid]
+  Rejected --> [*] : IOException shown to operator
+  Configured --> Running : run()
+  state Running {
+    [*] --> Stepping
+    Stepping --> Stepping : tick [currentTime ≤ totalTime]
+  }
+  Running --> Completed : currentTime > totalTime / computeMetrics(), savePositions()
+  Completed --> [*]
+  note right of Running
+    Paused is NOT implemented in the baseline.
+    It is planned in PB003 (Pause / Resume / Reset).
+  end note

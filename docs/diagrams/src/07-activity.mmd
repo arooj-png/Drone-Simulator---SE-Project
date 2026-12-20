@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph LA["Operator"]
+    A1([Start application]) --> A2[Launch MainWindow]
+  end
+  subgraph LB["Simulator"]
+    B1[Read drone_input.txt] --> B2{{Validate inputs}}
+    B2 -->|"errors"| B3[Throw IOException with readable message]
+    B2 -->|"valid"| B4[Create fleet from drone_initial_positions.txt]
+    B4 --> B5[Start run loop]
+    B5 --> B6{"currentTime ≤ totalTime?"}
+    B6 -->|"yes"| F1[/"fork"/]
+    F1 --> B7[Update communication]
+    F1 --> B8[Compute formation forces]
+    F1 --> B9[Compute repulsion forces]
+    B7 --> J1[/"join"/]
+    B8 --> J1
+    B9 --> J1
+    J1 --> B10[For each drone: control → update → enforce bounds]
+    B10 --> B11[Log step]
+    B11 --> B6
+    B6 -->|"no"| B12[Compute metrics]
+  end
+  subgraph LC["Logger / Files"]
+    C1[Write metrics.txt]
+    C2[Write positions.csv]
+  end
+  A2 --> B1
+  B3 --> A3([Show error dialog])
+  B12 --> C1 --> C2 --> C3([End])

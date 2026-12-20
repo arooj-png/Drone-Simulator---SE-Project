@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerolattice Labs: drone fleet simulation</title>
+<meta name="description" content="Simulate drone swarms before flying them: formation, collision avoidance, degraded radio links and replayable telemetry.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1e33">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="mark" width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><circle cx="13" cy="4" r="3.2" fill="#f2561d"/><circle cx="5" cy="17" r="3.2" fill="#0f1e33"/><circle cx="21" cy="17" r="3.2" fill="#0f1e33"/></svg>Aerolattice</a>
+    <nav aria-label="Main">
+      <a href="#replay-section">Replay</a>
+      <a href="#models">What it models</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="workspace.html">Team workspace</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h">
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="copy">
+      <h1 id="h">Rehearse the whole fleet before anyone leaves the ground.</h1>
+      <p class="lede">Aerolattice simulates drone swarms: formation flight, collision avoidance and weak radio links. Every run produces telemetry you can replay and check.</p>
+      <div class="cta">
+        <a class="btn primary" href="#replay-section">Replay a real flight</a>
+        <a class="btn" href="#contact">Book a demo</a>
+      </div>
+    </div>
+  </div>
+  <div class="readout" aria-live="off">
+    <span>Formation <b id="r-form">V</b></span>
+    <span>Closest pair <b id="r-min">-</b></span>
+    <span>Radio links <b id="r-links">-</b></span>
+    <span>Illustration. Move your cursor through the fleet.</span>
+  </div>
+  <div class="tuner" role="group" aria-label="Swarm controls">
+    <div class="seg" id="seg"><button type="button" aria-pressed="true">V</button><button type="button" aria-pressed="false">Line</button><button type="button" aria-pressed="false">Circle</button><button type="button" aria-pressed="false">Grid</button></div>
+    <label>Radio range <input id="rng" type="range" min="40" max="160" value="92"><output id="rngv">6.6 m</output></label>
+    <label>Packet loss <input id="loss" type="range" min="0" max="60" value="5"><output id="lossv">5%</output></label>
+    <div class="deliv">Messages getting through <b id="r-del">95%</b></div>
+  </div>
+</section>
+
+<section class="numbers" aria-labelledby="nh">
+  <div class="wrap">
+    <div>
+      <h2 id="nh">The last recorded run</h2>
+      <p>Five drones, 100 simulated seconds, 20,001 steps. These figures are read from the simulator's own output files.</p>
+    </div>
+    <div class="stats" id="stats" aria-live="polite">
+      <div class="stat"><div class="v">-</div><div class="l">Average spacing</div><div class="n">Mean distance between drone pairs</div></div>
+      <div class="stat"><div class="v">-</div><div class="l">Collisions</div><div class="n">Pairs closer than 0.5 m at the end</div></div>
+      <div class="stat"><div class="v">-</div><div class="l">Messages delivered</div><div class="n">Delivered out of attempted</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="run" aria-labelledby="runh">
+  <div class="wrap">
+    <h2 id="runh">How a run works</h2>
+    <ol class="steps5">
+      <li><b>Input files</b><span>Drone count, time step, radio range and packet loss, plus start positions</span></li>
+      <li><b>Validation</b><span>Bad numbers or positions stop the run with a message that names the problem</span></li>
+      <li><b>Simulation</b><span>20,001 steps: radio, formation and collision forces, then movement</span></li>
+      <li><b>Telemetry</b><span>Every position goes to a CSV file, with a summary of spacing, collisions and messages</span></li>
+      <li><b>This site</b><span>Reads those files to show the numbers and replay below</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="replay" id="replay-section" aria-labelledby="rh">
+  <div class="wrap">
+    <div>
+      <h2 id="rh">Replay the flight, from any angle</h2>
+      <p>This is the recorded path of each drone from the same run. Press play, scrub the timeline, or drag the view to turn it.</p>
+      <div class="legend" id="legend"></div>
+      <dl class="live"><div><dt>Closest pair now</dt><dd id="lv-min">-</dd></div><div><dt>Average spacing now</dt><dd id="lv-avg">-</dd></div></dl>
+      <p class="fine">Measured from the recorded samples, so values can differ slightly from the run summary above.</p>
+    </div>
+    <div class="stage">
+      <canvas id="replay" role="img" aria-label="3D replay of five drone trajectories"></canvas>
+      <div class="controls">
+        <button id="play" type="button" aria-label="Play">&#9654;</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Timeline">
+        <output id="clock">0.0 s</output>
+      </div>
+      <div class="msg" id="rmsg">Loading flight data</div>
+    </div>
+  </div>
+</section>
+
+<section class="models" id="models" aria-labelledby="mh">
+  <div class="wrap">
+    <h2 id="mh">What the simulator models</h2>
+    <div class="rows">
+      <div class="row"><h3>Formation flight</h3><p>Each drone is pulled toward the group centre and matched to its neighbours' velocity, so the fleet moves as one body.<span class="src">FormationManager</span></p></div>
+      <div class="row"><h3>Collision avoidance</h3><p>Drones push apart before they touch. The safe distance is 2 m, and the run records any pair that ends closer than 0.5 m.<span class="src">CollisionAvoidance</span></p></div>
+      <div class="row"><h3>Weak radio links</h3><p>Messages only travel within a set range and some are lost on purpose. Range and packet loss are set in a plain text file.<span class="src">CommunicationModule</span></p></div>
+      <div class="row"><h3>Telemetry you can check</h3><p>Each run writes every position to a CSV file and a short summary of spacing, collisions and message success.<span class="src">Logger</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="road" aria-labelledby="roadh">
+  <div class="wrap">
+    <h2 id="roadh">Where the product is</h2>
+    <div class="cols2">
+      <div><h3>Working today</h3><ul>
+        <li>Formation flight and collision avoidance for a five-drone fleet</li>
+        <li>Radio range and packet loss set from a text file</li>
+        <li>Input checks with readable error messages</li>
+        <li>Telemetry export, and the replay on this page</li>
+        <li>Reflect or respawn behaviour at the edge of the flight volume</li></ul></div>
+      <div><h3>Next release</h3><ul>
+        <li>Pause, reset and speed controls in the simulator window</li>
+        <li>Switch between V, line and circle formations during a flight</li>
+        <li>No-fly zones and an on-screen separation alert</li>
+        <li>Click a drone to see its live state</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team" aria-labelledby="th">
+  <div class="wrap">
+    <div>
+      <h2 id="th">Four people, one backlog</h2>
+      <div class="how" id="how"></div>
+    </div>
+    <ul class="people" id="people"></ul>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ch">
+  <div class="wrap">
+    <div>
+      <h2 id="ch">Want to see your fleet in it?</h2>
+      <p>Tell us what you fly and what you need to test. We reply to every message.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required><span class="err" data-for="name"></span></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required><span class="err" data-for="email"></span></label>
+      <label>Message<textarea name="message" required></textarea><span class="err" data-for="message"></span></label>
+      <div><button class="btn primary" type="submit">Send message</button></div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="site"><div class="wrap"><span>Aerolattice Labs, EC-360 Software Engineering project</span><span>Simulator output shown on this page comes from a real run.</span></div></footer>
+<script src="js/swarm.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph DEV["Operator workstation (Windows/Linux, JRE 17+)"]
+    JAR["«artifact» desktop-sim classes<br/>Container.Main"]
+    FILES[("«artifact» drone_input.txt<br/>drone_initial_positions.txt<br/>positions.csv, metrics.txt")]
+    JAR --- FILES
+  end
+  subgraph HOST["Web host / PaaS (Node 20+ runtime)"]
+    NODE["«execution environment» Node.js<br/>«artifact» backend + frontend"]
+    DATA[("«artifact» data/<br/>metrics.txt, positions.csv, team.json")]
+    NODE --- DATA
+  end
+  subgraph CLIENT["Visitor device"]
+    BROWSER["«execution environment» Web browser"]
+  end
+  subgraph GH["GitHub (SaaS)"]
+    REPO[("Repository + Actions CI")]
+  end
+  BROWSER -- "HTTPS :443" --> NODE
+  FILES -. "copy of telemetry files" .-> DATA
+  DEV -- "git push / PR" --> REPO
+  REPO -- "CI result, release tag" --> HOST

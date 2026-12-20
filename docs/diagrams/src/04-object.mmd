@@ -1,0 +1,38 @@
+classDiagram
+  direction TB
+  class sim["sim : Simulator"] {
+    currentTime = 0.000
+    dt = 0.005
+    numberOfDrones = 5
+  }
+  class d0["drone0 : Drone"] {
+    position = (5.0, 5.0, 5.0)
+    velocity = (0, 0, 0)
+  }
+  class d1["drone1 : Drone"] {
+    position = (10.0, 5.0, 5.0)
+    velocity = (0, 0, 0)
+  }
+  class d4["drone4 : Drone"] {
+    position = (7.5, 7.5, 10.0)
+    velocity = (0, 0, 0)
+  }
+  class comms["comms : CommunicationModule"] {
+    communicationRange = 5.0
+    packetLossProbability = 0.05
+  }
+  class env["env : Environment"] {
+    width = 50.0
+    height = 50.0
+    depth = 50.0
+  }
+  class log["logger : Logger"] {
+    totalMessages = 0
+    successfulMessages = 0
+  }
+  sim --> d0 : fleet[0]
+  sim --> d1 : fleet[1]
+  sim --> d4 : fleet[4]
+  sim --> comms
+  sim --> env
+  sim --> log

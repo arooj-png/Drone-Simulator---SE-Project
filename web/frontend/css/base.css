@@ -1,0 +1,30 @@
+@font-face { font-family: "Bitter"; src: url("../fonts/Bitter.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/DMSans.ttf") format("truetype"); font-weight: 100 1000; font-display: swap; }
+:root {
+  --fog: #e9eef2;      /* chart paper */
+  --chalk: #f7f9fb;
+  --ink: #0f1e33;      /* text, dark sections */
+  --ink-2: #1a2d49;
+  --mist: #c6d1dc;     /* rules */
+  --slate: #5b6c82;    /* secondary text */
+  --signal: #f2561d;   /* drones, primary action */
+  --signal-d: #c93f0d;
+  --lagoon: #17707f;   /* links, secondary data */
+  --lagoon-l: #5fd0e0;
+  --display: "Bitter", Georgia, serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--body); font-size: 1.0625rem; line-height: 1.55; color: var(--ink); background: var(--fog); -webkit-font-smoothing: antialiased; }
+img, canvas, svg { display: block; max-width: 100%; }
+a { color: var(--lagoon); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+.btn { display: inline-flex; align-items: center; gap: .5rem; font: 600 1rem/1 var(--body); padding: .95rem 1.35rem; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; transition: background .15s, color .15s, transform .15s; }
+.btn:hover { background: var(--ink); color: var(--chalk); }
+.btn.primary { background: var(--signal); border-color: var(--signal); color: #fff; }
+.btn.primary:hover { background: var(--signal-d); border-color: var(--signal-d); }
+.mark { display: inline-block; vertical-align: -3px; margin-right: .5rem; }
+.brand { text-decoration: none; }
