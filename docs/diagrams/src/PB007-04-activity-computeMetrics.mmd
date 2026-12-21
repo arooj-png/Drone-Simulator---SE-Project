@@ -1,0 +1,15 @@
+flowchart TD
+    A([Start computeMetrics]) --> B[N = number of drones, totals = 0]
+    B --> C{More drones i?}
+    C -- No --> H[avgSpacing = totalDistance / number of pairs]
+    C -- Yes --> D{More drones j after i?}
+    D -- No --> C
+    D -- Yes --> E[dist = distance between drone i and drone j]
+    E --> F[totalDistance = totalDistance + dist]
+    F --> G{dist below collisionDistance?}
+    G -- Yes --> G1[collisionCount + 1]
+    G -- No --> D
+    G1 --> D
+    H --> I[commSuccessRate = successful / total messages]
+    I --> J[Write the three values to metrics.txt]
+    J --> K([End])

@@ -1,0 +1,17 @@
+flowchart LR
+    U["Actor: Analyst"]
+    subgraph SYS[Drone Fleet Simulator]
+        R([Run simulation])
+        L([Log drone state each step])
+        P([Export positions.csv])
+        M([Export metrics.txt])
+        E([Evaluate flight accuracy])
+    end
+    U --- R
+    U --- P
+    U --- M
+    U --- E
+    R -. include .-> L
+    P -. include .-> L
+    E -. include .-> P
+    E -. include .-> M
