@@ -1,0 +1,44 @@
+{
+ "adrs": [
+  {
+   "id": "ADR-001",
+   "title": "MVC for the desktop simulator",
+   "status": "Accepted (inherited, retained)",
+   "context": "The simulator must run physics independently of rendering, and the GUI only needs to read fleet state. Week 10 lists MVC for \"multiple ways to view or interact with data\".",
+   "decision": "Keep `model` (Simulator, Drone, ...), `gui` (MainWindow, SimulationPanel) and `controller` packages. The panel polls `Simulator.getFleet()` on a Swing timer; the simulator runs on its own thread.",
+   "consequences": "+ physics testable without Swing (JUnit tests need no GUI). - A duplicate `Controller` class exists in both `model` and `controller` packages; consolidating it is tracked as technical debt."
+  },
+  {
+   "id": "ADR-002",
+   "title": "Layered client-server architecture for the web portal",
+   "status": "Accepted",
+   "context": "The portal must present telemetry and take contact messages, built by a four-person team in two days.",
+   "decision": "Browser (client) talks JSON over HTTP to a Node server. Server layers: routes (`app.js`) -> controllers -> services -> repository. Each layer only calls the one below.",
+   "consequences": "+ each layer is replaceable and unit-testable (file repository can become a database). - extra indirection for a small app. Security controls (validation, rate limit, headers) sit in one place."
+  },
+  {
+   "id": "ADR-003",
+   "title": "Zero-dependency Node backend",
+   "status": "Accepted",
+   "context": "Lec 10-A shows that leaked credentials and unpatched components are the team's responsibility. The build environment for this sprint also blocked package installs.",
+   "decision": "Use only Node built-ins (`node:http`, `node:test`, `fetch`). No Express, no Jest.",
+   "consequences": "+ no third-party supply chain, nothing to patch, tests run anywhere with Node 20+. - we hand-wrote routing, body limits and static serving; if the product grows, migrating to Express is straightforward because controllers are framework-free."
+  },
+  {
+   "id": "ADR-004",
+   "title": "Strategy pattern for boundary handling",
+   "status": "Accepted",
+   "context": "`Environment` used a boolean `respawnMode` with if/else branches - the same shape as the Week 11 `Checkout.pay()` activity. Adding a third behaviour would modify tested code.",
+   "decision": "Introduce `BoundaryPolicy` with `ReflectPolicy` and `RespawnPolicy`. `Environment` holds a policy and delegates. `setRespawnMode(boolean)` is kept so existing callers still work.",
+   "consequences": "+ new policies need no change to `Environment` (protected variations, composition over inheritance). - one extra interface and two small classes."
+  },
+  {
+   "id": "ADR-005",
+   "title": "Diagrams as code (Mermaid)",
+   "status": "Accepted",
+   "context": "Week 6 slide 8: binary diagram files cannot be diffed or reviewed in pull requests.",
+   "decision": "All diagrams live as `.mmd` text in `docs/diagrams/src`, rendered to PNG with mermaid-cli, and embedded in `docs/diagrams/README.md` so GitHub renders them natively.",
+   "consequences": "+ reviewable, versioned with the code. - Mermaid has no native use case or component diagram, so these are drawn with flowchart notation following the UML conventions."
+  }
+ ]
+}

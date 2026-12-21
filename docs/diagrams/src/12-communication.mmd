@@ -1,0 +1,18 @@
+flowchart TB
+  Sim(("sim : Simulator"))
+  Com(("comms : CommunicationModule"))
+  Log(("logger : Logger"))
+  Frm(("formation : FormationManager"))
+  Col(("avoid : CollisionAvoidance"))
+  Ctl(("ctrl : Controller"))
+  Dr(("drone : Drone"))
+  Env(("env : Environment"))
+  Sim -- "1: updateCommunication(fleet, logger)" --> Com
+  Com -- "1.1: registerMessage(success)" --> Log
+  Com -- "1.2: addNeighbor(p, v)" --> Dr
+  Sim -- "2: computeFormationForces()" --> Frm
+  Sim -- "3: computeRepulsiveForces()" --> Col
+  Sim -- "4: computeControl()" --> Ctl
+  Sim -- "5: update(force, torque, dt)" --> Dr
+  Sim -- "6: enforceBounds(drone)" --> Env
+  Sim -- "7: logStep()" --> Log

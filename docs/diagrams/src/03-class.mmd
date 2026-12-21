@@ -1,0 +1,128 @@
+classDiagram
+  direction LR
+  class Simulator {
+    -double currentTime
+    -double dt
+    -double totalSimulationTime
+    -int numberOfDrones
+    -int userDroneIndex
+    +Simulator(String configFile)
+    +run() void
+    +getFleet() List~Drone~
+    +getCommunicationMatrix() boolean[][]
+    +getEnvironment() Environment
+    +setUserDroneTarget(Vector3D) void
+  }
+  class Thread
+  class Drone {
+    -double mass
+    -Vector3D position
+    -Vector3D velocity
+    -Vector3D angles
+    -Vector3D angularVelocity
+    +update(Vector3D thrustBody, Vector3D torqueBody, double dt) void
+    +getRotationMatrix() Matrix3x3
+    +addNeighbor(Vector3D, Vector3D) void
+    +clearNeighbors() void
+  }
+  class NeighborDataInner["Drone.NeighborData"] {
+    +Vector3D position
+    +Vector3D velocity
+  }
+  class Controller {
+    -double kpPos
+    -double kdPos
+    -double kpOrient
+    -double kdOrient
+    -double mass
+    +computeControl(...) ControlOutput
+  }
+  class ControlOutput {
+    +Vector3D thrust
+    +Vector3D torque
+  }
+  class FormationManager {
+    -double kPos
+    -double kVel
+    +computeFormationForces(List~Drone~, double range) Vector3D[]
+  }
+  class CollisionAvoidance {
+    -double kRep
+    -double safeDistance
+    +computeRepulsiveForces(List~Drone~) Vector3D[]
+  }
+  class CommunicationModule {
+    -double communicationRange
+    -double packetLossProbability
+    -boolean[][] connectivity
+    +updateCommunication(List~Drone~, Logger) void
+    +getCommunicationMatrix() boolean[][]
+  }
+  class Environment {
+    -double width
+    -double height
+    -double depth
+    -BoundaryPolicy policy
+    +enforceBounds(Drone) void
+    +setBoundaryPolicy(BoundaryPolicy) void
+  }
+  class BoundaryPolicy {
+    <<interface>>
+    +apply(Drone, Environment) void
+  }
+  class ReflectPolicy
+  class RespawnPolicy
+  class Logger {
+    -int totalMessages
+    -int successfulMessages
+    +logStep(double, List~Drone~, List~Vector3D~) void
+    +computeMetrics(List~Drone~) void
+    +savePositions() void
+    +registerMessage(boolean) void
+  }
+  class InputValidator {
+    <<utility>>
+    +validateConfig(String) List~String~
+    +validatePositions(String, double, double, double) List~String~
+  }
+  class Vector3D {
+    +double x
+    +double y
+    +double z
+    +add(Vector3D) Vector3D
+    +subtract(Vector3D) Vector3D
+    +scale(double) Vector3D
+    +dotProduct(Vector3D) double
+    +crossProduct(Vector3D) Vector3D
+    +magnitude() double
+    +normalize() Vector3D
+  }
+  class Matrix3x3 {
+    +double[][] data
+    +multiply(Matrix3x3) Matrix3x3
+    +multiply(Vector3D) Vector3D
+    +transpose() Matrix3x3
+    +identity()$ Matrix3x3
+  }
+  class MainWindow
+  class SimulationPanel
+  Thread <|-- Simulator
+  Simulator "1" *-- "1..*" Drone : fleet
+  Simulator "1" *-- "1" CommunicationModule
+  Simulator "1" *-- "1" FormationManager
+  Simulator "1" *-- "1" CollisionAvoidance
+  Simulator "1" *-- "1" Controller
+  Simulator "1" *-- "1" Environment
+  Simulator "1" *-- "1" Logger
+  Simulator ..> InputValidator : uses
+  Controller ..> ControlOutput : returns (nested class)
+  Drone "1" o-- "*" NeighborDataInner
+  Drone --> Vector3D
+  Drone --> Matrix3x3
+  Environment --> BoundaryPolicy
+  BoundaryPolicy <|.. ReflectPolicy
+  BoundaryPolicy <|.. RespawnPolicy
+  CommunicationModule ..> Logger : registerMessage
+  MainWindow --> Simulator
+  MainWindow *-- SimulationPanel
+  SimulationPanel --> Simulator : reads fleet

@@ -1,0 +1,25 @@
+flowchart LR
+  Operator(["👤 Operator"])
+  QA(["👤 QA Analyst"])
+  Visitor(["👤 Visitor"])
+  subgraph SYS["Aerolattice Fleet Simulator + Web Portal"]
+    UC1([Run Simulation])
+    UC2([Validate Input Files])
+    UC3([Degrade Communications])
+    UC4([Export Telemetry])
+    UC5([View Telemetry Dashboard])
+    UC6([Browse Product Pages])
+    UC7([Send Contact Message])
+    UC8([Validate Contact Input])
+  end
+  Operator --- UC1
+  Operator --- UC4
+  QA --- UC5
+  QA --- UC4
+  Visitor --- UC6
+  Visitor --- UC7
+  Visitor --- UC5
+  UC1 -. "«include»" .-> UC2
+  UC7 -. "«include»" .-> UC8
+  UC3 -. "«extend»" .-> UC1
+  UC4 -. "«extend»" .-> UC1

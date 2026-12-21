@@ -1,0 +1,69 @@
+classDiagram
+  direction TB
+  class Simulator {
+    -double currentTime
+    -double dt
+    -double totalSimulationTime
+    -int numberOfDrones
+    -int userDroneIndex
+    +Simulator(String configFile)
+    +run() void
+    +getFleet() List~Drone~
+    +getCommunicationMatrix() boolean[][]
+    +getEnvironment() Environment
+    +setUserDroneTarget(Vector3D) void
+  }
+  class FormationManager {
+    -double kPos
+    -double kVel
+    +computeFormationForces(List~Drone~, double range) Vector3D[]
+  }
+  class CollisionAvoidance {
+    -double kRep
+    -double safeDistance
+    +computeRepulsiveForces(List~Drone~) Vector3D[]
+  }
+  class CommunicationModule {
+    -double communicationRange
+    -double packetLossProbability
+    -boolean[][] connectivity
+    +updateCommunication(List~Drone~, Logger) void
+    +getCommunicationMatrix() boolean[][]
+  }
+  class Environment {
+    -double width
+    -double height
+    -double depth
+    -BoundaryPolicy policy
+    +enforceBounds(Drone) void
+    +setBoundaryPolicy(BoundaryPolicy) void
+  }
+  class BoundaryPolicy {
+    <<interface>>
+    +apply(Drone, Environment) void
+  }
+  class ReflectPolicy
+  class RespawnPolicy
+  class Logger {
+    -int totalMessages
+    -int successfulMessages
+    +logStep(double, List~Drone~, List~Vector3D~) void
+    +computeMetrics(List~Drone~) void
+    +savePositions() void
+    +registerMessage(boolean) void
+  }
+  class InputValidator {
+    <<utility>>
+    +validateConfig(String) List~String~
+    +validatePositions(String, double, double, double) List~String~
+  }
+  Simulator "1" *-- "1" CommunicationModule
+  Simulator "1" *-- "1" FormationManager
+  Simulator "1" *-- "1" CollisionAvoidance
+  Simulator "1" *-- "1" Environment
+  Simulator "1" *-- "1" Logger
+  Simulator ..> InputValidator : uses
+  Environment --> BoundaryPolicy
+  BoundaryPolicy <|.. ReflectPolicy
+  BoundaryPolicy <|.. RespawnPolicy
+  CommunicationModule ..> Logger : registerMessage

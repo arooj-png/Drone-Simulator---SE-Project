@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph DESKTOP["desktop-sim (Java application)"]
+    GUIc[["«component» GUI<br/>MainWindow, SimulationPanel"]]
+    SIMc[["«component» Simulation Core<br/>Simulator, Drone, Controller"]]
+    SWc[["«component» Swarm Behaviour<br/>FormationManager, CollisionAvoidance"]]
+    COMc[["«component» Communication<br/>CommunicationModule"]]
+    VALc[["«component» Input Validation<br/>InputValidator"]]
+    TELc[["«component» Telemetry<br/>Logger"]]
+    MATHc[["«component» Math<br/>Vector3D, Matrix3x3"]]
+    GUIc -->|"getFleet()"| SIMc
+    SIMc --> SWc
+    SIMc --> COMc
+    SIMc --> VALc
+    SIMc --> TELc
+    SIMc --> MATHc
+    SWc --> MATHc
+  end
+  CSV[("positions.csv<br/>metrics.txt")]
+  TELc -- "writes" --> CSV
+  subgraph WEBAPP["web (Node.js)"]
+    API[["«component» REST API<br/>routes → controllers → services"]]
+    REPO[["«component» File Repository"]]
+    UI[["«component» Web Frontend<br/>HTML/CSS/JS"]]
+    UI -->|"HTTP JSON"| API
+    API --> REPO
+  end
+  REPO -- "reads" --> CSV

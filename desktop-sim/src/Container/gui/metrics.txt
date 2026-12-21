@@ -1,0 +1,3 @@
+Average Spacing: 28.7603
+Collision Count: 0
+Communication Success Rate: 0.9540
