@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant S as Simulator
+    participant CM as CommunicationModule
+    participant L as Logger
+    participant D as Drone
+    participant FS as Files
+    S->>L: new Logger(positions.csv, metrics.txt, 0.5)
+    Note over L: CSV header is written to buffer
+    loop every time step
+        S->>CM: updateCommunication(fleet, logger)
+        CM->>L: registerMessage(success)
+        S->>L: logStep(time, fleet, thrustLog)
+        loop each drone
+            L->>D: getPosition(), getVelocity()
+            D-->>L: position, velocity
+            L->>L: append one CSV row
+        end
+    end
+    S->>L: computeMetrics(fleet)
+    L->>FS: write metrics.txt
+    S->>L: savePositions()
+    L->>FS: write positions.csv

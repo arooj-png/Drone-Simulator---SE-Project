@@ -1,0 +1,10 @@
+flowchart LR
+  S([●]) --> I1["ref: sd Load files and start simulation<br/>(diagram 10)"]
+  I1 --> D1{inputs valid?}
+  D1 -->|"no"| E1["ref: show error dialog"] --> X1([◉])
+  D1 -->|"yes"| I2["ref: sd One simulation tick<br/>(diagram 11)"]
+  I2 --> D2{time ≤ totalTime?}
+  D2 -->|"yes"| I2
+  D2 -->|"no"| I3["ref: Export telemetry<br/>computeMetrics + savePositions"]
+  I3 --> I4["ref: Portal reads telemetry<br/>GET /api/metrics, /api/positions"]
+  I4 --> X2([◉])

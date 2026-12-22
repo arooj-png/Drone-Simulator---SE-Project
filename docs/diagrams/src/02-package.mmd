@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph DESK["«package» desktop-sim (Java)"]
+    direction TB
+    subgraph GUI["«package» Container.gui"]
+      G1["MainWindow · SimulationPanel · SimulationWindow"]
+    end
+    subgraph CTRL["«package» Container.controller"]
+      C1["Controller (duplicate, see tech debt)"]
+    end
+    subgraph MODEL["«package» Container.model"]
+      M1["Simulator · Drone · Environment · FormationManager<br/>CollisionAvoidance · CommunicationModule · Logger<br/>Vector3D · Matrix3x3 · InputValidator · BoundaryPolicy"]
+    end
+    GUI -. "«import»" .-> MODEL
+  end
+  subgraph WEB["«package» web (Node.js)"]
+    direction TB
+    subgraph FE["«package» frontend"]
+      F1["client site · workspace · CSS · JS"]
+    end
+    subgraph BE["«package» backend"]
+      B1["routes/app · controllers · services · repositories"]
+    end
+    FE -. "«access» HTTP/JSON" .-> BE
+  end
+  subgraph FILES["«package» data files"]
+    D1["metrics.txt · positions.csv · team.json"]
+  end
+  MODEL -. "«create» writes" .-> FILES
+  BE -. "«access» reads" .-> FILES

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace: Aerolattice Labs</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1e33">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ws.css">
+</head>
+<body class="ws">
+<aside class="rail">
+  <a class="brand" href="index.html"><svg class="mark" width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><circle cx="13" cy="4" r="3.2" fill="#f2561d"/><circle cx="5" cy="17" r="3.2" fill="#c6d1dc"/><circle cx="21" cy="17" r="3.2" fill="#c6d1dc"/></svg>Aerolattice</a>
+  <nav aria-label="Workspace" id="tabs">
+    <button data-tab="overview" aria-current="page">Overview</button>
+    <button data-tab="board">Sprint board</button>
+    <button data-tab="code">Code and CI</button>
+    <button data-tab="agree">Working agreements</button>
+    <button data-tab="arch">Architecture</button>
+    <button data-tab="connect">Connections</button>
+  </nav>
+  <a class="back" href="index.html">Client site</a>
+</aside>
+<main>
+  <header class="bar">
+    <div><h1 id="title">Overview</h1><p id="sub">Fleet Simulator project</p></div>
+    <div class="chips">
+      <span class="chip" id="chip-gh"><i></i>GitHub</span>
+      <span class="chip" id="chip-cu"><i></i>ClickUp</span>
+      <span class="upd" id="upd"></span><button class="btn small" id="refresh" type="button">Refresh</button>
+    </div>
+  </header>
+  <div class="notice" id="notice" hidden></div>
+  <section id="view-overview" class="view"></section>
+  <section id="view-board" class="view" hidden></section>
+  <section id="view-code" class="view" hidden></section>
+  <section id="view-agree" class="view" hidden></section>
+  <section id="view-arch" class="view" hidden></section>
+  <section id="view-connect" class="view" hidden></section>
+  <dialog id="lightbox" aria-label="Diagram"><form method="dialog"><button class="btn small" aria-label="Close">Close</button></form><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+</main>
+<script src="js/sample.js"></script>
+<script src="js/workspace.js"></script>
+</body>
+</html>

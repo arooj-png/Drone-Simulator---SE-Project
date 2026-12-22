@@ -1,0 +1,33 @@
+sequenceDiagram
+  participant Sim as Simulator
+  participant Com as CommunicationModule
+  participant Log as Logger
+  participant Frm as FormationManager
+  participant Col as CollisionAvoidance
+  participant Ctl as Controller
+  participant Dr as Drone
+  participant Env as Environment
+  loop while currentTime ≤ totalTime
+    Sim->>Com: updateCommunication(fleet, logger)
+    loop each sender/receiver pair in range
+      Com->>Log: registerMessage(success)
+      opt success
+        Com->>Dr: addNeighbor(position, velocity)
+      end
+    end
+    par forces
+      Sim->>Frm: computeFormationForces(fleet, 5.0)
+    and
+      Sim->>Col: computeRepulsiveForces(fleet)
+    end
+    loop each drone
+      Sim->>Ctl: computeControl(state, target)
+      Ctl-->>Sim: ControlOutput(thrust, torque)
+      Sim->>Dr: update(totalForce, torque, dt)
+      Sim->>Env: enforceBounds(drone)
+    end
+    Sim->>Log: logStep(time, fleet, thrusts)
+    Note over Sim: Thread.sleep(10) per tick
+  end
+  Sim->>Log: computeMetrics(fleet)
+  Sim->>Log: savePositions()

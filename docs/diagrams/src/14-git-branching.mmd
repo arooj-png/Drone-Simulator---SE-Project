@@ -1,0 +1,26 @@
+gitGraph
+  commit id: "baseline" tag: "v0.1.0"
+  branch feat/PB009-web-portal
+  checkout feat/PB009-web-portal
+  commit id: "feat: backend API"
+  commit id: "feat: frontend pages"
+  checkout main
+  branch feat/PB001-input-validation
+  checkout feat/PB001-input-validation
+  commit id: "feat: InputValidator"
+  commit id: "test: validator tests"
+  checkout main
+  merge feat/PB001-input-validation id: "PR #1"
+  branch refactor/PB002-unit-tests
+  checkout refactor/PB002-unit-tests
+  commit id: "test: Vector3D, Matrix3x3"
+  commit id: "refactor: BoundaryPolicy strategy"
+  checkout main
+  merge refactor/PB002-unit-tests id: "PR #2"
+  merge feat/PB009-web-portal id: "PR #3"
+  branch docs/PB014-diagrams
+  checkout docs/PB014-diagrams
+  commit id: "docs: diagrams as code"
+  checkout main
+  merge docs/PB014-diagrams id: "PR #4"
+  commit id: "release" tag: "v1.0.0"

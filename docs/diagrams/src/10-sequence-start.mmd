@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor Op as Operator
+  participant MW as MainWindow
+  participant Sim as Simulator
+  participant IV as InputValidator
+  participant Ctl as Controller
+  participant Env as Environment
+  Op->>MW: launch application
+  MW->>Sim: new Simulator("drone_input.txt")
+  Sim->>IV: validateConfig(file)
+  IV-->>Sim: List of errors
+  alt errors found
+    Sim-->>MW: throw IOException(message)
+    MW-->>Op: error dialog (JOptionPane)
+  else inputs valid
+    Sim->>Ctl: new Controller(file)
+    Sim->>Env: new Environment(w, h, d)
+    Sim->>IV: validatePositions(file, bounds)
+    IV-->>Sim: List of errors
+    Sim-->>MW: simulator ready
+    MW->>Sim: start thread → run()
+    Note over Sim: baseline asks for the controlled drone<br/>on the console (Scanner) in the constructor
+  end

@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant M as Main
+    participant W as MainWindow
+    participant S as Simulator
+    participant P as SimulationPanel
+    participant T as Swing Timer, 16 ms
+    M->>W: new MainWindow()
+    W->>S: new Simulator("drone_input.txt")
+    W->>P: new SimulationPanel(simulator)
+    P->>T: start repaint timer
+    W->>S: run() in a background thread
+    M->>W: setVisible(true)
+    loop every 16 ms
+        T->>P: repaint()
+        P->>S: getFleet(), getCommunicationMatrix()
+        S-->>P: drones, links
+        P->>P: draw background, links, drones
+    end

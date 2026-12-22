@@ -1,0 +1,16 @@
+{
+  "company": "Aerolattice Labs",
+  "tagline": "Fleet-scale drone simulation you can trust",
+  "members": [
+    { "name": "Arooj Nasir", "role": "Product Owner", "focus": "Backlog, user stories, acceptance criteria, sprint review sign-off" },
+    { "name": "Tehreem Asif", "role": "Scrum Master", "focus": "Ceremonies, ClickUp board and burndown, CI/CD and release tags" },
+    { "name": "Rimsha Nadeem", "role": "Developer (Model / Swarm)", "focus": "model/ package: physics, formation, collision avoidance, communication" },
+    { "name": "Laiba Javaid", "role": "QA and UI", "focus": "gui/ and web frontend, input validation, test plan" }
+  ],
+  "process": [
+    "Scrum with 1-week sprints, Planning Poker (Fibonacci) and a Definition of Ready / Definition of Done",
+    "Every change goes through a Pull Request linked to a ClickUp task (branch name carries the task ID)",
+    "GitHub Actions runs Java and Node tests on every PR; main is protected",
+    "Baselines are tagged (v0.1.0 simulator, v1.0.0 final) and listed in CHANGELOG.md"
+  ]
+}

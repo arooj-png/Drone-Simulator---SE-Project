@@ -1,0 +1,9 @@
+stateDiagram-v2
+  direction LR
+  [*] --> InsideBounds
+  InsideBounds --> InsideBounds : drone.update() [position within width×height×depth]
+  InsideBounds --> OutsideBounds : drone.update() [any coordinate < 0 or > limit]
+  OutsideBounds --> Reflecting : enforceBounds() [policy = ReflectPolicy]
+  OutsideBounds --> Respawning : enforceBounds() [policy = RespawnPolicy]
+  Reflecting --> InsideBounds : velocity×(-0.1) on crossed axis, position clamped
+  Respawning --> InsideBounds : position = centre, velocity = 0
