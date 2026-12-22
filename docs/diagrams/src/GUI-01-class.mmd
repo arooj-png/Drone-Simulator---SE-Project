@@ -1,0 +1,41 @@
+classDiagram
+    direction LR
+    class JFrame
+    class JPanel
+    class Main {
+        +main(args)$ void
+    }
+    class MainWindow {
+        -Simulator simulator
+        -SimulationPanel simPanel
+        +MainWindow()
+        +main(args)$ void
+    }
+    class SimulationPanel {
+        -Image droneImage
+        -Image background
+        -double SCALE
+        -Simulator simulator
+        -int controlledIndex
+        +SimulationPanel(simulator)
+        #paintComponent(g) void
+        +moveControlledDrone(dx, dy, dz) void
+        +getSimulator() Simulator
+        -getScaleFromZ(z) double
+    }
+    class Simulator {
+        +run() void
+        +getFleet() List
+        +getCommunicationMatrix() boolean[][]
+        +setUserDroneTarget(t) void
+    }
+    class Drone {
+        +getPosition() Vector3D
+    }
+    JFrame <|-- MainWindow
+    JPanel <|-- SimulationPanel
+    Main ..> MainWindow : creates
+    MainWindow *-- SimulationPanel
+    MainWindow *-- Simulator
+    SimulationPanel --> Simulator
+    Simulator "1" *-- "many" Drone

@@ -1,0 +1,13 @@
+flowchart TD
+    A([paintComponent called]) --> B[Draw background image]
+    B --> C[Draw white grid lines]
+    C --> D[Get fleet and communication matrix]
+    D --> E[Draw magenta line for each linked pair]
+    E --> F[Sort drones by z, lowest first]
+    F --> G{More drones?}
+    G -- No --> Z([End])
+    G -- Yes --> H[Scale x and y to panel, scale size from z]
+    H --> I[Draw drone image]
+    I --> J[Draw red hitbox]
+    J --> K[Draw text with position and drone number]
+    K --> G

@@ -1,0 +1,40 @@
+classDiagram
+    direction LR
+    class Logger {
+        -String positionsFile
+        -String metricsFile
+        -double collisionDistance
+        -int totalMessages
+        -int successfulMessages
+        -StringBuilder positionsData
+        +Logger(positionsFile, metricsFile, collisionDistance)
+        +logStep(time, drones, thrusts) void
+        +computeMetrics(drones) void
+        +savePositions() void
+        +registerMessage(success) void
+        +getTotalMessages() int
+        +getSuccessfulMessages() int
+    }
+    class Simulator {
+        -Logger logger
+        +run() void
+    }
+    class CommunicationModule {
+        +updateCommunication(fleet, logger) void
+    }
+    class Drone {
+        +getPosition() Vector3D
+        +getVelocity() Vector3D
+    }
+    class Vector3D {
+        +double x
+        +double y
+        +double z
+        +subtract(v) Vector3D
+        +magnitude() double
+    }
+    Simulator *-- Logger
+    Simulator ..> CommunicationModule : calls
+    CommunicationModule ..> Logger : registerMessage
+    Logger ..> Drone : reads state
+    Logger ..> Vector3D : reads x, y, z

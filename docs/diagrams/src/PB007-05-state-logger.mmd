@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> Created : new Logger
+    Created --> Logging : header written, logStep called
+    Logging --> Logging : logStep adds rows
+    Logging --> MetricsReady : computeMetrics
+    MetricsReady --> Saved : savePositions
+    Saved --> [*]
